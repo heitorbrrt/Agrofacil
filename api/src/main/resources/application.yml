@@ -20,6 +20,12 @@ spring:
     port: ${SMTP_PORT:1025}
     username: ${SMTP_USER:}
     password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:false}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
   web:
     locale: pt_BR                   # mensagens de validação sempre em português (doc 1 §3.1)
     locale-resolver: fixed
@@ -34,8 +40,9 @@ spring:
     lifecycle-management: start-only       # não derruba o banco quando a API para
 
 server:
+  port: ${PORT:8080}
   servlet.context-path: /api/v1
-  forward-headers-strategy: framework   # atrás do nginx/túnel
+  forward-headers-strategy: framework   # atrás do nginx/túnel/proxy
 
 management:
   endpoints.web.exposure.include: health
@@ -57,7 +64,9 @@ app:
   coordinator-session:
     refresh-idle-ttl: PT12H
     refresh-max-ttl: P7D
-  storage.dir: ${STORAGE_DIR:./data/files}
+  storage:
+    type: ${STORAGE_TYPE:local}          # local (disco) ou database (PostgreSQL, para Render Free)
+    dir: ${STORAGE_DIR:./data/files}
   mail.from: ${MAIL_FROM:Agrofácil <nao-responda@agrofacil.app>}
   push:
     enabled: ${PUSH_ENABLED:false}   # desligado: os avisos aparecem só dentro do app

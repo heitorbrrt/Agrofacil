@@ -1,5 +1,9 @@
-# Perfil de produção: sem Swagger e sem Docker Compose automático.
-spring.docker.compose.enabled: false
+# Perfil de produção: sem Swagger, sem Docker Compose automático, cookies seguros e SMTP autenticado com TLS.
+spring:
+  docker.compose.enabled: false
+  mail.properties:
+    mail.smtp.auth: ${SMTP_AUTH:true}
+    mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
 
 springdoc:
   api-docs.enabled: false

@@ -80,9 +80,11 @@ public record AppProperties(
       @NotNull Duration refreshIdleTtl, @NotNull Period refreshMaxTtl) {}
 
   /**
-   * @param dir pasta onde os anexos são gravados, fora de qualquer pasta pública
+   * @param type {@code local} (disco em {@code dir}) ou {@code database} (tabela {@code
+   *     stored_file}, para hospedagens com disco efêmero)
+   * @param dir pasta onde os anexos são gravados no modo local, fora de qualquer pasta pública
    */
-  public record Storage(@NotBlank String dir) {}
+  public record Storage(@NotBlank String type, @NotBlank String dir) {}
 
   /**
    * @param from remetente dos e-mails da API
